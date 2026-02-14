@@ -1,0 +1,5 @@
+/home/anton/projects/statsim/lang/build-wasm/CMakeFiles/statsim_core.dir
+/home/anton/projects/statsim/lang/build-wasm/CMakeFiles/statsim-lang.dir
+/home/anton/projects/statsim/lang/build-wasm/CMakeFiles/statsim_wasm.dir
+/home/anton/projects/statsim/lang/build-wasm/CMakeFiles/edit_cache.dir
+/home/anton/projects/statsim/lang/build-wasm/CMakeFiles/rebuild_cache.dir

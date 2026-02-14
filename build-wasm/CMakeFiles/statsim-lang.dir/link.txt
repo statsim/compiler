@@ -1,0 +1,1 @@
+/home/anton/tools/emsdk/upstream/emscripten/em++ @CMakeFiles/statsim-lang.dir/objects1.rsp -o statsim-lang.js @CMakeFiles/statsim-lang.dir/linkLibs.rsp

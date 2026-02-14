@@ -1,0 +1,18 @@
+Start testing: Feb 13 23:35 CET
+----------------------------------------------------------
+1/1 Testing: pymc_backend
+1/1 Test: pymc_backend
+Command: "/home/anton/tools/miniconda3/bin/python3.9" "/home/anton/projects/statsim/lang/tests/test_pymc_backend.py" "/home/anton/projects/statsim/lang/build/statsim-lang" "/home/anton/projects/statsim/lang"
+Directory: /home/anton/projects/statsim/lang/build
+"pymc_backend" start time: Feb 13 23:35 CET
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.10 sec
+----------------------------------------------------------
+Test Passed.
+"pymc_backend" end time: Feb 13 23:35 CET
+"pymc_backend" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Feb 13 23:35 CET

@@ -1,0 +1,16 @@
+# Gaussian process regression
+# Squared-exponential kernel
+
+data x
+data y
+data N
+
+ls ~ LogN(0, 1)         # length scale
+amp ~ HalfN(2)           # amplitude
+sigma ~ HalfN(1)         # observation noise
+
+K = amp^2 * exp(-0.5 * sqdist(x, x) / ls^2) + sigma^2 * I
+
+y ~ MvN(0, K) | y
+
+sample(1000)

@@ -1,0 +1,13 @@
+# Changepoint detection
+# Single changepoint in a Poisson time series
+
+data y
+data T
+
+rate_1 ~ Exp(1)          # rate before changepoint
+rate_2 ~ Exp(1)          # rate after changepoint
+tau ~ DiscreteUniform(1, T)   # changepoint location
+
+y[t] ~ Poisson(if(t < tau, rate_1, rate_2)) | y[t], t=1:T
+
+sample(5000)

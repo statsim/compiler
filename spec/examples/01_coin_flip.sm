@@ -1,0 +1,7 @@
+# Coin flip: estimate bias from observed flips
+# Simplest possible model: one prior, one observation
+
+p ~ Beta(1, 1)
+x ~ Bin(10, p) | 7
+
+sample(5000)

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["scikit-build-core", "pybind11"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "statsim-lang"
+version = "0.1.0"
+description = "StatSim language compiler — parse .sm models and compile to PyMC, Stan, TFP.js, Z3"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+keywords = ["statsim", "probabilistic-programming", "bayesian", "compiler"]
+
+[project.optional-dependencies]
+pymc = ["pymc>=5.0"]

@@ -1,0 +1,14 @@
+# Autoregressive AR(2) time-series model
+# Based on: example_blocks/autoreg.json
+
+data y
+data T           # number of time points
+
+alpha ~ N(0, 10)
+phi1 ~ N(0, 1)
+phi2 ~ N(0, 1)
+sigma ~ HalfN(5)
+
+y[t] ~ N(alpha + phi1 * y[t-1] + phi2 * y[t-2], sigma) | y[t], t=3:T
+
+sample(2000)

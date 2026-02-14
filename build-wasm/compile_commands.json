@@ -1,0 +1,74 @@
+[
+{
+  "directory": "/home/anton/projects/statsim/lang/build-wasm",
+  "command": "/home/anton/tools/emsdk/upstream/emscripten/em++  @CMakeFiles/statsim_core.dir/includes_CXX.rsp -std=gnu++17 -fPIC -o CMakeFiles/statsim_core.dir/src/parser.cpp.o -c /home/anton/projects/statsim/lang/src/parser.cpp",
+  "file": "/home/anton/projects/statsim/lang/src/parser.cpp",
+  "output": "CMakeFiles/statsim_core.dir/src/parser.cpp.o"
+},
+{
+  "directory": "/home/anton/projects/statsim/lang/build-wasm",
+  "command": "/home/anton/tools/emsdk/upstream/emscripten/em++  @CMakeFiles/statsim_core.dir/includes_CXX.rsp -std=gnu++17 -fPIC -o CMakeFiles/statsim_core.dir/src/expr_parser.cpp.o -c /home/anton/projects/statsim/lang/src/expr_parser.cpp",
+  "file": "/home/anton/projects/statsim/lang/src/expr_parser.cpp",
+  "output": "CMakeFiles/statsim_core.dir/src/expr_parser.cpp.o"
+},
+{
+  "directory": "/home/anton/projects/statsim/lang/build-wasm",
+  "command": "/home/anton/tools/emsdk/upstream/emscripten/em++  @CMakeFiles/statsim_core.dir/includes_CXX.rsp -std=gnu++17 -fPIC -o CMakeFiles/statsim_core.dir/src/compile.cpp.o -c /home/anton/projects/statsim/lang/src/compile.cpp",
+  "file": "/home/anton/projects/statsim/lang/src/compile.cpp",
+  "output": "CMakeFiles/statsim_core.dir/src/compile.cpp.o"
+},
+{
+  "directory": "/home/anton/projects/statsim/lang/build-wasm",
+  "command": "/home/anton/tools/emsdk/upstream/emscripten/em++  @CMakeFiles/statsim_core.dir/includes_CXX.rsp -std=gnu++17 -fPIC -o CMakeFiles/statsim_core.dir/src/classify.cpp.o -c /home/anton/projects/statsim/lang/src/classify.cpp",
+  "file": "/home/anton/projects/statsim/lang/src/classify.cpp",
+  "output": "CMakeFiles/statsim_core.dir/src/classify.cpp.o"
+},
+{
+  "directory": "/home/anton/projects/statsim/lang/build-wasm",
+  "command": "/home/anton/tools/emsdk/upstream/emscripten/em++  @CMakeFiles/statsim_core.dir/includes_CXX.rsp -std=gnu++17 -fPIC -o CMakeFiles/statsim_core.dir/src/dep_sort.cpp.o -c /home/anton/projects/statsim/lang/src/dep_sort.cpp",
+  "file": "/home/anton/projects/statsim/lang/src/dep_sort.cpp",
+  "output": "CMakeFiles/statsim_core.dir/src/dep_sort.cpp.o"
+},
+{
+  "directory": "/home/anton/projects/statsim/lang/build-wasm",
+  "command": "/home/anton/tools/emsdk/upstream/emscripten/em++  @CMakeFiles/statsim_core.dir/includes_CXX.rsp -std=gnu++17 -fPIC -o CMakeFiles/statsim_core.dir/src/expand.cpp.o -c /home/anton/projects/statsim/lang/src/expand.cpp",
+  "file": "/home/anton/projects/statsim/lang/src/expand.cpp",
+  "output": "CMakeFiles/statsim_core.dir/src/expand.cpp.o"
+},
+{
+  "directory": "/home/anton/projects/statsim/lang/build-wasm",
+  "command": "/home/anton/tools/emsdk/upstream/emscripten/em++  @CMakeFiles/statsim_core.dir/includes_CXX.rsp -std=gnu++17 -fPIC -o CMakeFiles/statsim_core.dir/src/backends/tfpjs.cpp.o -c /home/anton/projects/statsim/lang/src/backends/tfpjs.cpp",
+  "file": "/home/anton/projects/statsim/lang/src/backends/tfpjs.cpp",
+  "output": "CMakeFiles/statsim_core.dir/src/backends/tfpjs.cpp.o"
+},
+{
+  "directory": "/home/anton/projects/statsim/lang/build-wasm",
+  "command": "/home/anton/tools/emsdk/upstream/emscripten/em++  @CMakeFiles/statsim_core.dir/includes_CXX.rsp -std=gnu++17 -fPIC -o CMakeFiles/statsim_core.dir/src/backends/stan.cpp.o -c /home/anton/projects/statsim/lang/src/backends/stan.cpp",
+  "file": "/home/anton/projects/statsim/lang/src/backends/stan.cpp",
+  "output": "CMakeFiles/statsim_core.dir/src/backends/stan.cpp.o"
+},
+{
+  "directory": "/home/anton/projects/statsim/lang/build-wasm",
+  "command": "/home/anton/tools/emsdk/upstream/emscripten/em++  @CMakeFiles/statsim_core.dir/includes_CXX.rsp -std=gnu++17 -fPIC -o CMakeFiles/statsim_core.dir/src/backends/z3.cpp.o -c /home/anton/projects/statsim/lang/src/backends/z3.cpp",
+  "file": "/home/anton/projects/statsim/lang/src/backends/z3.cpp",
+  "output": "CMakeFiles/statsim_core.dir/src/backends/z3.cpp.o"
+},
+{
+  "directory": "/home/anton/projects/statsim/lang/build-wasm",
+  "command": "/home/anton/tools/emsdk/upstream/emscripten/em++  @CMakeFiles/statsim_core.dir/includes_CXX.rsp -std=gnu++17 -fPIC -o CMakeFiles/statsim_core.dir/src/backends/pymc.cpp.o -c /home/anton/projects/statsim/lang/src/backends/pymc.cpp",
+  "file": "/home/anton/projects/statsim/lang/src/backends/pymc.cpp",
+  "output": "CMakeFiles/statsim_core.dir/src/backends/pymc.cpp.o"
+},
+{
+  "directory": "/home/anton/projects/statsim/lang/build-wasm",
+  "command": "/home/anton/tools/emsdk/upstream/emscripten/em++  @CMakeFiles/statsim-lang.dir/includes_CXX.rsp -std=gnu++17 -o CMakeFiles/statsim-lang.dir/src/main.cpp.o -c /home/anton/projects/statsim/lang/src/main.cpp",
+  "file": "/home/anton/projects/statsim/lang/src/main.cpp",
+  "output": "CMakeFiles/statsim-lang.dir/src/main.cpp.o"
+},
+{
+  "directory": "/home/anton/projects/statsim/lang/build-wasm",
+  "command": "/home/anton/tools/emsdk/upstream/emscripten/em++  @CMakeFiles/statsim_wasm.dir/includes_CXX.rsp -std=gnu++17 -o CMakeFiles/statsim_wasm.dir/bindings/wasm.cpp.o -c /home/anton/projects/statsim/lang/bindings/wasm.cpp",
+  "file": "/home/anton/projects/statsim/lang/bindings/wasm.cpp",
+  "output": "CMakeFiles/statsim_wasm.dir/bindings/wasm.cpp.o"
+}
+]

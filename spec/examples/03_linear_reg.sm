@@ -1,0 +1,14 @@
+# Bayesian linear regression
+# Based on: example_blocks/linreg.json
+
+data x
+data y
+data N
+
+a ~ N(0, 10)
+b ~ N(0, 10)
+sigma ~ HalfN(5)
+
+y[i] ~ N(a + b * x[i], sigma) | y[i], i=1:N
+
+sample(2000)

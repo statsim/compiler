@@ -1,0 +1,15 @@
+# Robust regression with Student-t errors
+# Heavy-tailed likelihood resists outliers
+
+data x
+data y
+data N
+
+a ~ N(0, 10)
+b ~ N(0, 10)
+sigma ~ HalfN(5)
+nu ~ Exp(1/30)          # degrees of freedom prior
+
+y[i] ~ StudentT(nu, a + b * x[i], sigma) | y[i], i=1:N
+
+sample(2000)

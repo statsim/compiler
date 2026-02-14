@@ -1,0 +1,23 @@
+{
+  "name": "@statsim/compiler",
+  "version": "0.1.0",
+  "description": "StatSim language compiler — parse .sm models and compile to stoch, PyMC, Stan, Z3",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src/",
+    "wasm/"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "node --experimental-vm-modules test/test.js"
+  },
+  "keywords": ["statsim", "probabilistic-programming", "bayesian", "compiler"],
+  "author": "Anton Zemlyansky",
+  "license": "MIT"
+}

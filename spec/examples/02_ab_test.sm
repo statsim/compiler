@@ -1,0 +1,18 @@
+# A/B test: compare two conversion rates
+# Based on: example_blocks/abtest.json
+
+data n_A          # trials in group A
+data n_B          # trials in group B
+data conversions_A
+data conversions_B
+
+p_A ~ Beta(1, 1)
+p_B ~ Beta(1, 1)
+
+obs_A ~ Bin(n_A, p_A) | conversions_A
+obs_B ~ Bin(n_B, p_B) | conversions_B
+
+diff = p_B - p_A
+prob_B_better = diff > 0
+
+sample(10000)

@@ -1,0 +1,1 @@
+/usr/bin/c++ -g "CMakeFiles/statsim-lang.dir/src/main.cpp.o" -o statsim-lang  libstatsim_core.a 

@@ -1,0 +1,16 @@
+# Gaussian mixture model
+# Based on: example_blocks/gaussian-mix.json
+
+data y
+data N
+data K           # number of components
+
+w ~ Dirichlet([1, 1, 1])          # mixture weights (K=3 example)
+
+mu[k] ~ N(0, 10), k=1:K
+sigma[k] ~ HalfN(5), k=1:K
+
+# Mix takes weights and a batch distribution (vectors mu, sigma create K components)
+y[i] ~ Mix(w, N(mu, sigma)) | y[i], i=1:N
+
+sample(5000)

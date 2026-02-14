@@ -1,0 +1,18 @@
+# Horseshoe prior for sparse regression
+# Demonstrates submodel expansion
+
+Horseshoe(tau):
+  lambda ~ HalfCauchy(1)
+  ~ N(0, tau * lambda)
+
+data D
+data y
+
+tau ~ HalfCauchy(1)
+beta[d] ~ Horseshoe(tau), d=1:D
+sigma ~ HalfN(5)
+
+mu = sum(beta)
+y ~ N(mu, sigma) | y
+
+sample(2000)

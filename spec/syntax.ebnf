@@ -1,0 +1,143 @@
+(* StatSim Language Grammar — EBNF *)
+(* Reference: PLAN.md "Language Spec" section *)
+
+program        = { line | submodel_def | NEWLINE } ;
+
+(* ───────── Top-level lines ───────── *)
+
+line           = ( sample | observe | deterministic | constraint
+                 | declaration | func_def | factor | directive
+                 | data_decl ) , [ suffix ] , NEWLINE ;
+
+(* x ~ Dist(args) *)
+sample         = name , "~" , dist_call ;
+
+(* x ~ Dist(args) | expr *)
+observe        = name , "~" , dist_call , "|" , expr ;
+
+(* name = expr *)
+deterministic  = name , "=" , expr ;
+
+(* bare boolean expression *)
+constraint     = bool_expr ;
+
+(* name : Type *)
+(* name : Type[lo, hi] *)
+declaration    = name , ":" , type_spec ;
+
+(* name(params) = expr *)
+func_def       = name , "(" , param_list , ")" , "=" , expr ;
+
+(* factor(expr) *)
+factor         = "factor" , "(" , expr , ")" ;
+
+(* sample(N) | minimize(expr) | maximize(expr) | satisfy *)
+directive      = ( "sample" , "(" , expr , ")" )
+               | ( "minimize" , "(" , expr , ")" )
+               | ( "maximize" , "(" , expr , ")" )
+               | "satisfy" ;
+
+(* data name *)
+data_decl      = "data" , name ;
+
+(* ───────── Submodels ───────── *)
+
+(* Name(params):        — capital-letter start *)
+(*   body lines         — indented block        *)
+submodel_def   = UPPER , IDENT_TAIL , "(" , param_list , ")" , ":" , NEWLINE ,
+                 INDENT , { line } , DEDENT ;
+
+(* ───────── Suffixes ───────── *)
+
+suffix         = "," , suffix_item , { "," , suffix_item } ;
+suffix_item    = range | filter | truncation | censoring ;
+
+(* i=1:N *)
+range          = name , "=" , expr , ":" , expr ;
+
+(* i<j  or  i>0  etc. *)
+filter         = bool_expr ;
+
+(* T[lo, hi]  — applied to the distribution *)
+truncation     = "T" , "[" , [ expr ] , "," , [ expr ] , "]" ;
+
+(* C[lo, hi]  — applied to the distribution *)
+censoring      = "C" , "[" , [ expr ] , "," , [ expr ] , "]" ;
+
+(* ───────── Distributions ───────── *)
+
+dist_call      = dist_name , "(" , [ arg_list ] , ")" ;
+dist_name      = UPPER , IDENT_TAIL ;              (* e.g. Beta, N, MvN, ZIP *)
+arg_list       = expr , { "," , expr } ;
+
+(* ───────── Expressions ───────── *)
+
+expr           = ternary ;
+ternary        = or_expr , [ "?" , expr , ":" , expr ] ;    (* sugar for if(c,a,b) *)
+or_expr        = and_expr , { "||" , and_expr } ;
+and_expr       = cmp_expr , { "&&" , cmp_expr } ;
+cmp_expr       = add_expr , [ cmp_op , add_expr ] ;
+cmp_op         = ">" | "<" | ">=" | "<=" | "==" | "!=" ;
+add_expr       = mul_expr , { ( "+" | "-" ) , mul_expr } ;
+mul_expr       = unary_expr , { ( "*" | "/" | "%" | "@" ) , unary_expr } ;
+unary_expr     = [ "-" | "!" ] , power_expr ;
+power_expr     = postfix_expr , [ "^" , unary_expr ] ;      (* right-assoc *)
+postfix_expr   = primary , { index | transpose } ;
+index          = "[" , index_args , "]" ;
+index_args     = index_arg , { "," , index_arg } ;
+index_arg      = expr | EMPTY ;                             (* x[,j] → first arg empty *)
+transpose      = "'" ;
+
+primary        = NUMBER
+               | STRING
+               | name , [ "(" , [ arg_list ] , ")" ]        (* var ref or function call *)
+               | "(" , expr , ")"
+               | "[" , arg_list , "]"                        (* array literal *)
+               | "if" , "(" , expr , "," , expr , "," , expr , ")" ;
+
+(* ───────── Types ───────── *)
+
+type_spec      = type_name , [ "[" , expr , "," , expr , "]" ]   (* bounds *)
+               , [ "[" , dim_list , "]" ] ;                      (* dimensions *)
+type_name      = "Real" | "Int" | "Simplex" | "CorrChol"
+               | "CovChol" | "Ordered" | "PositiveOrdered" ;
+dim_list       = expr , { "," , expr } ;
+
+(* ───────── Helpers / Booleans ───────── *)
+
+bool_expr      = expr , cmp_op , expr
+               | expr , cmp_op , expr , "&&" , bool_expr
+               | expr , cmp_op , expr , "||" , bool_expr ;
+
+param_list     = name , { "," , name } ;
+name           = LOWER_OR_UNDERSCORE , IDENT_TAIL ;         (* lowercase start *)
+
+(* ───────── Terminals ───────── *)
+
+UPPER              = ? [A-Z] ? ;
+LOWER_OR_UNDERSCORE = ? [a-z_] ? ;
+IDENT_TAIL         = ? [a-zA-Z0-9_]* ? ;
+NUMBER             = ? [0-9]+(\.[0-9]+)?([eE][+-]?[0-9]+)? ? ;
+STRING             = '"' , ? [^"]* ? , '"' ;
+EMPTY              = "" ;
+NEWLINE            = ? \n ? ;
+INDENT             = ? increase in leading whitespace ? ;
+DEDENT             = ? decrease in leading whitespace ? ;
+
+(* ───────── Built-in functions ───────── *)
+(* Recognized in call position — no special grammar needed:
+   exp log sqrt abs sin cos tan asin acos atan
+   expit logit softmax
+   sum prod mean var sd
+   diag inv det tr chol
+   sqdist dot outer
+   pdf logpdf cdf
+   if(c,a,b)
+   ode(fn, init, t)
+*)
+
+(* ───────── Constants ───────── *)
+(* Recognized as names: I pi e *)
+
+(* ───────── Comments ───────── *)
+(* # single-line comment — from # to end of line *)

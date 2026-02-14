@@ -1,0 +1,25 @@
+# Documentation and planning files
+AGENTS.md
+CLAUDE.md
+PLAN.md
+.claude/
+
+# Development files
+test/
+tests/
+benchmarks/
+examples/
+
+# Config files
+.gitignore
+
+# Logs and temp files
+*.log
+.DS_Store
+coverage/
+
+# Node modules
+node_modules/
+
+# Git
+.git/

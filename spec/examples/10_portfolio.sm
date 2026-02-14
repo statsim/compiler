@@ -1,0 +1,15 @@
+# Portfolio optimization via constraint satisfaction
+# Find weights that minimize risk subject to return constraint
+
+data mu            # expected returns vector (length D)
+data cov           # covariance matrix (D x D)
+data D             # number of assets
+data min_return    # minimum required return
+
+w[d] : Real[0, 1], d=1:D       # portfolio weights
+
+sum(w) == 1                      # weights sum to 1
+dot(w, mu) >= min_return         # return constraint
+
+risk = w' @ cov @ w
+minimize(risk)

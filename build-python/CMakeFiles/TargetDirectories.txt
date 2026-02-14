@@ -1,0 +1,5 @@
+/home/anton/projects/statsim/lang/build-python/CMakeFiles/statsim_core.dir
+/home/anton/projects/statsim/lang/build-python/CMakeFiles/statsim-lang.dir
+/home/anton/projects/statsim/lang/build-python/CMakeFiles/_core.dir
+/home/anton/projects/statsim/lang/build-python/CMakeFiles/edit_cache.dir
+/home/anton/projects/statsim/lang/build-python/CMakeFiles/rebuild_cache.dir

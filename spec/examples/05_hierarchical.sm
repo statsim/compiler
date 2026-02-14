@@ -1,0 +1,14 @@
+# Hierarchical model: group-level effects
+# Schools-style: J groups, each with own effect drawn from shared prior
+
+data J           # number of groups
+data y           # observed effects per group
+data sigma_y     # known standard errors per group
+
+mu ~ N(0, 10)
+tau ~ HalfCauchy(5)
+
+theta[j] ~ N(mu, tau), j=1:J
+y[j] ~ N(theta[j], sigma_y[j]) | y[j], j=1:J
+
+sample(5000)
