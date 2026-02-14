@@ -12,7 +12,7 @@ struct BlockList {
 };
 
 PYBIND11_MODULE(_core, m) {
-    m.doc() = "statsim-lang compiler core";
+    m.doc() = "statsim-compiler core";
 
     py::class_<BlockList>(m, "BlockList")
         .def("__len__", &BlockList::size)

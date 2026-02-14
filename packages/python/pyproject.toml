@@ -3,12 +3,45 @@ requires = ["scikit-build-core", "pybind11"]
 build-backend = "scikit_build_core.build"
 
 [project]
-name = "statsim-lang"
+name = "statsim-compiler"
 version = "0.1.0"
-description = "StatSim language compiler — parse .sm models and compile to PyMC, Stan, TFP.js, Z3"
-requires-python = ">=3.8"
+description = "StatSim compiler — parse .sm models and compile to PyMC, Stan, TFP.js, Z3"
+readme = "README.md"
+requires-python = ">=3.9"
 license = {text = "MIT"}
-keywords = ["statsim", "probabilistic-programming", "bayesian", "compiler"]
+keywords = ["statsim", "probabilistic-programming", "bayesian", "compiler", "pymc", "stan"]
+authors = [
+  { name = "Anton Zemlyansky" },
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: C++",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.urls]
+Homepage = "https://statsim.com"
+Source = "https://github.com/statsim/compiler"
+"Bug Tracker" = "https://github.com/statsim/compiler/issues"
 
 [project.optional-dependencies]
 pymc = ["pymc>=5.0"]
+
+[tool.scikit-build]
+cmake.source-dir = "../.."
+cmake.args = ["-DBUILD_PYTHON=ON"]
+sdist.include = [
+  "../../CMakeLists.txt",
+  "../../src/*.cpp",
+  "../../src/*.h",
+  "../../src/backends/*.cpp",
+  "../../src/backends/*.h",
+  "../../bindings/python.cpp",
+]

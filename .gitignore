@@ -1,0 +1,27 @@
+build/
+build-*/
+*.o
+*.a
+*.so
+compile_commands.json
+
+# Python
+packages/python/dist/
+packages/python/build/
+packages/python/*.egg-info/
+__pycache__/
+*.pyc
+
+# WASM
+packages/js/wasm/statsim.js
+packages/js/wasm/statsim.wasm
+
+# IDE
+.vscode/
+.idea/
+
+# Claude
+.claude/
+CLAUDE.md
+AGENTS.md
+PLAN.md

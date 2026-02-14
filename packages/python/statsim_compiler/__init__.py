@@ -1,8 +1,8 @@
-"""StatSim language compiler — parse .sm models and compile to multiple backends."""
+"""StatSim compiler — parse .sm models and compile to multiple backends."""
 
-from statsim_lang._core import BlockList, parse as _parse, expand as _expand
-from statsim_lang._core import compile_script as _compile_script
-from statsim_lang._core import compile_module as _compile_module
+from statsim_compiler._core import BlockList, parse as _parse, expand as _expand
+from statsim_compiler._core import compile_script as _compile_script
+from statsim_compiler._core import compile_module as _compile_module
 
 
 def parse(source: str) -> BlockList:
@@ -38,7 +38,7 @@ def model(source: str, target: str = "pymc"):
     result = compile(blocks, target)
 
     if target == "pymc":
-        from statsim_lang.runners.pymc import PymcRunner
+        from statsim_compiler.runners.pymc import PymcRunner
         return PymcRunner(result)
 
     # Generic result for other targets

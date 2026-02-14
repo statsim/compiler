@@ -45,6 +45,7 @@ if(BUILD_PYTHON)
   find_package(pybind11 REQUIRED)
   pybind11_add_module(_core bindings/python.cpp)
   target_link_libraries(_core PRIVATE statsim_core)
+  install(TARGETS _core DESTINATION statsim_compiler)
 endif()
 
 # --- Tests ---
